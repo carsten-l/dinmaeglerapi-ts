@@ -10,7 +10,9 @@ import { sign } from "hono/jwt";
         const olderThan90Days = Date.now() - 90 * 24 * 60 * 60 * 1000;
 
         await prisma.user.deleteMany({
-            where: { createdAt: { lt: new Date(olderThan90Days) } }
+            where: { createdAt: { lt: new Date(olderThan90Days) },
+                    id: { not: 5 } 
+                }, 
         });
         
 
