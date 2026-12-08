@@ -6,6 +6,14 @@ import { sign } from "hono/jwt";
 
 
     export async function createUser (userData: NewUser) {
+
+        const olderThan90Days = Date.now() - 90 * 24 * 60 * 60 * 1000;
+
+        await prisma.user.deleteMany({
+            where: { createdAt: { lt: new Date(olderThan90Days) } }
+        });
+        
+
         const user = await prisma.user.create({ data: {
             name: userData.name,
             email: userData.email,
