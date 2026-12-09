@@ -8,7 +8,7 @@ export function getAllHomes(limit?: number, offset?: number) {
     skip: offset,
     
     select: { id: true, slug: true, type: true, energylabel: true, price: true, cost: true, rooms: true, address1: true, address2: true,
-        postalcode: true, city: true, description: true, createdAt: true, thumbnail: { omit: {id: true, createdAt: true}}
+        postalcode: true, city: true, livingspace: true, description: true, createdAt: true, thumbnail: { omit: {id: true, createdAt: true}}
      },
      
   },
